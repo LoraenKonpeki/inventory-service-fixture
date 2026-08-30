@@ -14,9 +14,6 @@ public class CategoryService {
     }
 
     public void delete(long id) {
-        if (dishes.countByCategory(id) > 0 || setMeals.countByCategory(id) > 0) {
-            throw new IllegalStateException("category is still referenced");
-        }
         categories.delete(id);
     }
 }
